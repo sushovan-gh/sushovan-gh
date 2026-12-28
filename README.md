@@ -27,7 +27,7 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 
 ---
 
-## Independent Research & Systems Prototypes
+## Research
 
 | Repository | Description |
 | --- | --- |
@@ -39,7 +39,7 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 
 ---
 
-## Applications & Prototypes
+## Other Projects
 
 | Repository | Description |
 | --- | --- |
