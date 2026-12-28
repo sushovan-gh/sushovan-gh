@@ -4,7 +4,7 @@ Software & AI engineer and independent researcher working on local LLM systems, 
 
 ---
 
-## AI Engineering Portfolio
+## AI Engineering
 
 Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://github.com/sushovan-gh/ai-engineering-portfolio)
 
