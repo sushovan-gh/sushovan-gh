@@ -27,26 +27,6 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 
 ---
 
-## Python Engineering
-
-Zero-dependency Python 3.13 libraries built like production code: strict `mypy`, `ruff`, Hypothesis property tests, fault and crash injection, CI on every push, and benchmarks measured on real hardware.
-
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-![asyncio](https://img.shields.io/badge/asyncio-Concurrency-3776AB)
-![mypy](https://img.shields.io/badge/mypy-strict-2A6DB2)
-![Ruff](https://img.shields.io/badge/Ruff-lint%20%2B%20format-D7FF64?logo=ruff&logoColor=black)
-![Hypothesis](https://img.shields.io/badge/Hypothesis-property%20tests-5B3FA0)
-![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)
-![uv](https://img.shields.io/badge/uv-packaging-DE5FE9)
-
-| Project | What it shows | Key finding |
-| --- | --- | --- |
-| [**asyncguard**](https://github.com/sushovan-gh/asyncguard) | Rate limiters (token bucket, sliding window), retry with jittered backoff, and circuit breakers for async and sync code, with an injectable clock and cancellation-safe permits | The injectable fake clock makes all 30 tests, including concurrency and property tests, run deterministically with zero real sleeps, and an uncontended token-bucket acquire costs about 0.87 µs (1.15M ops/s). |
-| [**kvlite**](https://github.com/sushovan-gh/kvlite) | Bitcask-style storage engine: append-only log, CRC-checked records, torn-write crash recovery, crash-safe compaction, and hint files | `fsync` policy dominates write speed (10.1k puts/s with fsync on every write vs. 257k/s with none), and compaction reclaimed 46.8 MB of 150.5 MB under 50% overwrite churn. |
-| [**sqlq**](https://github.com/sushovan-gh/sqlq) | Durable SQLite job queue with atomic claims, leases, retries, a dead-letter queue, and thread, process, and asyncio workers that survive SIGKILL | WAL mode made enqueue about 7× faster than the default journal (18.5k vs. 2.5k jobs/s), while end-to-end throughput stays flat at 1.5k–1.9k jobs/s from 1 to 8 workers because SQLite allows one writer at a time. |
-
----
-
 ## Research
 
 ![Python](https://img.shields.io/badge/Python-Research%20Code-3776AB?logo=python&logoColor=white)
@@ -66,6 +46,46 @@ Zero-dependency Python 3.13 libraries built like production code: strict `mypy`,
 | [**claim-proof**](https://github.com/sushovan-gh/claim-proof) | Execution-time provenance, silent-assumption auditing, and deterministic invariant verification proxy/MCP server (DuckDB/PostgreSQL + `sqlglot`) for autonomous analytics agents. |
 | [**dataflow-guard**](https://github.com/sushovan-gh/dataflow-guard) | Lakehouse/SQL-to-MCP runtime information-flow control and quantitative declassification firewall. |
 | [**merkletape**](https://github.com/sushovan-gh/merkletape) | Tamper-evident Merkle-chained deterministic replay, side-effect-safe time-travel forking, and controlled fault injection for tool-using AI agents. |
+
+---
+
+## Data Engineering
+
+Local, reproducible data platforms on public or generated data, benchmarked end to end on real hardware. More projects are being built now.
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Apache Iceberg](https://img.shields.io/badge/Apache%20Iceberg-Lakehouse-4E8EE9)
+![DuckDB](https://img.shields.io/badge/DuckDB-SQL%20Engine-FFF000?logo=duckdb&logoColor=black)
+![Polars](https://img.shields.io/badge/Polars-DataFrames-CD792C?logo=polars&logoColor=white)
+![PyArrow](https://img.shields.io/badge/PyArrow-Parquet-D22128)
+![Spark](https://img.shields.io/badge/Apache%20Spark-Local%20Mode-E25A1C?logo=apachespark&logoColor=white)
+![S3](https://img.shields.io/badge/S3-Compatible%20Storage-569A31)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+| Project | What it shows | Key finding |
+| --- | --- | --- |
+| [**iceberg-lakehouse-medallion**](https://github.com/sushovan-gh/iceberg-lakehouse-medallion) | Bronze, silver, and gold Apache Iceberg tables on NYC taxi 2024 data, with a REST catalog, S3-compatible storage, DuckDB and Polars, quarantined bad rows, and idempotent loads | The full year of 41.2M trips went to bronze in 57.5 s (about 716K rows/s) and to silver in 86.8 s, with 4.52% of rows quarantined by a named reject reason and re-runs keeping exact row counts. |
+| **query-engine-bench** *(in progress)* | DuckDB vs. Polars vs. Spark on all 22 TPC-H queries at scale factors 1 and 10, plus Parquet compression, row-group, partitioning, and small-file experiments | Results coming soon. |
+
+---
+
+## Python Engineering
+
+Zero-dependency Python 3.13 libraries built like production code: strict `mypy`, `ruff`, Hypothesis property tests, fault and crash injection, CI on every push, and benchmarks measured on real hardware.
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![asyncio](https://img.shields.io/badge/asyncio-Concurrency-3776AB)
+![mypy](https://img.shields.io/badge/mypy-strict-2A6DB2)
+![Ruff](https://img.shields.io/badge/Ruff-lint%20%2B%20format-D7FF64?logo=ruff&logoColor=black)
+![Hypothesis](https://img.shields.io/badge/Hypothesis-property%20tests-5B3FA0)
+![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)
+![uv](https://img.shields.io/badge/uv-packaging-DE5FE9)
+
+| Project | What it shows | Key finding |
+| --- | --- | --- |
+| [**asyncguard**](https://github.com/sushovan-gh/asyncguard) | Rate limiters (token bucket, sliding window), retry with jittered backoff, and circuit breakers for async and sync code, with an injectable clock and cancellation-safe permits | The injectable fake clock makes all 30 tests, including concurrency and property tests, run deterministically with zero real sleeps, and an uncontended token-bucket acquire costs about 0.87 µs (1.15M ops/s). |
+| [**kvlite**](https://github.com/sushovan-gh/kvlite) | Bitcask-style storage engine: append-only log, CRC-checked records, torn-write crash recovery, crash-safe compaction, and hint files | `fsync` policy dominates write speed (10.1k puts/s with fsync on every write vs. 257k/s with none), and compaction reclaimed 46.8 MB of 150.5 MB under 50% overwrite churn. |
+| [**sqlq**](https://github.com/sushovan-gh/sqlq) | Durable SQLite job queue with atomic claims, leases, retries, a dead-letter queue, and thread, process, and asyncio workers that survive SIGKILL | WAL mode made enqueue about 7× faster than the default journal (18.5k vs. 2.5k jobs/s), while end-to-end throughput stays flat at 1.5k–1.9k jobs/s from 1 to 8 workers because SQLite allows one writer at a time. |
 
 ---
 
