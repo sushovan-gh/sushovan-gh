@@ -49,6 +49,16 @@ Zero-dependency Python 3.13 libraries built like production code: strict `mypy`,
 
 ## Research
 
+![Python](https://img.shields.io/badge/Python-Research%20Code-3776AB?logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C99-AVX--512-A8B9CC?logo=c&logoColor=black)
+![MCP](https://img.shields.io/badge/MCP-Agent%20Security-6E40C9)
+![Ed25519](https://img.shields.io/badge/Ed25519-Capabilities-2E7D32)
+![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-FFF000?logo=duckdb&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-SQL-4169E1?logo=postgresql&logoColor=white)
+![sqlglot](https://img.shields.io/badge/sqlglot-SQL%20Lineage-555555)
+![LangGraph](https://img.shields.io/badge/LangGraph-Replay-1C3C3C)
+![Merkle](https://img.shields.io/badge/Merkle%20Tree-Tamper--Evident-8B5CF6)
+
 | Repository | Description |
 | --- | --- |
 | [**neuronpager**](https://github.com/sushovan-gh/neuronpager) | Sub-expert 32 KB SSD paging (`.npg`) and standalone C99/AVX-512 runtime for running Mixture-of-Experts LLMs beyond physical RAM. |
@@ -60,6 +70,13 @@ Zero-dependency Python 3.13 libraries built like production code: strict `mypy`,
 ---
 
 ## Other Projects
+
+![Python](https://img.shields.io/badge/Python-RAG%20App-3776AB?logo=python&logoColor=white)
+![Docling](https://img.shields.io/badge/Docling-PDF%20Parsing-0F62FE)
+![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-0467DF?logo=meta&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white)
 
 | Repository | Description |
 | --- | --- |
