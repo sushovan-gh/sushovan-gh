@@ -1,6 +1,6 @@
 # Sushovan Mandal
 
-Software & AI engineer and independent researcher working on local LLM systems, agent security and verification, and data-intensive infrastructure.
+Software & AI engineer and independent researcher working on local LLM systems, agent security and verification, production-grade Python libraries, and data-intensive infrastructure.
 
 ---
 
@@ -24,6 +24,26 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | [**llm-serving-benchmark**](https://github.com/sushovan-gh/llm-serving-benchmark) | OpenAI-compatible FastAPI streaming wrapper over Ollama, load-tested for 1–50 concurrent users with Q4 vs. Q8 and cost modeling | One CPU runner saturated at 1 user (20%–92% errors at 5–50 users for Q4), and `q8_0` decoded faster than `q4_K_M` on this Xeon (1.62 vs. 0.98 tok/s) with higher judge score (8.9 vs. 8.3). |
 
 **Coming next:** a local LLM red-team & guardrails benchmark, a structured-output / tool-calling reliability benchmark, and a per-file Researcher fix for `single-vs-multi-agent`.
+
+---
+
+## Python Engineering
+
+Zero-dependency Python 3.13 libraries built like production code: strict `mypy`, `ruff`, Hypothesis property tests, fault and crash injection, CI on every push, and benchmarks measured on real hardware.
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![asyncio](https://img.shields.io/badge/asyncio-Concurrency-3776AB)
+![mypy](https://img.shields.io/badge/mypy-strict-2A6DB2)
+![Ruff](https://img.shields.io/badge/Ruff-lint%20%2B%20format-D7FF64?logo=ruff&logoColor=black)
+![Hypothesis](https://img.shields.io/badge/Hypothesis-property%20tests-5B3FA0)
+![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)
+![uv](https://img.shields.io/badge/uv-packaging-DE5FE9)
+
+| Project | What it shows | Key finding |
+| --- | --- | --- |
+| [**asyncguard**](https://github.com/sushovan-gh/asyncguard) | Rate limiters (token bucket, sliding window), retry with jittered backoff, and circuit breakers for async and sync code, with an injectable clock and cancellation-safe permits | The injectable fake clock makes all 30 tests, including concurrency and property tests, run deterministically with zero real sleeps, and an uncontended token-bucket acquire costs about 0.87 µs (1.15M ops/s). |
+| [**kvlite**](https://github.com/sushovan-gh/kvlite) | Bitcask-style storage engine: append-only log, CRC-checked records, torn-write crash recovery, crash-safe compaction, and hint files | `fsync` policy dominates write speed (10.1k puts/s with fsync on every write vs. 257k/s with none), and compaction reclaimed 46.8 MB of 150.5 MB under 50% overwrite churn. |
+| [**sqlq**](https://github.com/sushovan-gh/sqlq) | Durable SQLite job queue with atomic claims, leases, retries, a dead-letter queue, and thread, process, and asyncio workers that survive SIGKILL | WAL mode made enqueue about 7× faster than the default journal (18.5k vs. 2.5k jobs/s), while end-to-end throughput stays flat at 1.5k–1.9k jobs/s from 1 to 8 workers because SQLite allows one writer at a time. |
 
 ---
 
