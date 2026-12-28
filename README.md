@@ -56,7 +56,7 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 
 ## Data Engineering
 
-Local, reproducible data platforms on public or generated data, benchmarked end to end on real hardware. More projects are being built now.
+Local, reproducible data platforms on public or generated data, benchmarked end to end on real hardware.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Apache Iceberg](https://img.shields.io/badge/Apache%20Iceberg-Lakehouse-4E8EE9)
@@ -64,13 +64,14 @@ Local, reproducible data platforms on public or generated data, benchmarked end 
 ![Polars](https://img.shields.io/badge/Polars-DataFrames-CD792C?logo=polars&logoColor=white)
 ![PyArrow](https://img.shields.io/badge/PyArrow-Parquet-D22128)
 ![Spark](https://img.shields.io/badge/Apache%20Spark-Local%20Mode-E25A1C?logo=apachespark&logoColor=white)
+![TPC-H](https://img.shields.io/badge/TPC--H-SF1%20%7C%20SF10-6A1B9A)
 ![S3](https://img.shields.io/badge/S3-Compatible%20Storage-569A31)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 | Project | What it shows | Key finding |
 | --- | --- | --- |
 | [**iceberg-lakehouse-medallion**](https://github.com/sushovan-gh/iceberg-lakehouse-medallion) | Bronze, silver, and gold Apache Iceberg tables on NYC taxi 2024 data, with a REST catalog, S3-compatible storage, DuckDB and Polars, quarantined bad rows, and idempotent loads | The full year of 41.2M trips went to bronze in 57.5 s (about 716K rows/s) and to silver in 86.8 s, with 4.52% of rows quarantined by a named reject reason and re-runs keeping exact row counts. |
-| **query-engine-bench** *(in progress)* | DuckDB vs. Polars vs. Spark on all 22 TPC-H queries at scale factors 1 and 10, plus Parquet compression, row-group, partitioning, and small-file experiments | Results coming soon. |
+| [**query-engine-bench**](https://github.com/sushovan-gh/query-engine-bench) | DuckDB vs. Polars vs. Spark (local mode) on all 22 TPC-H queries at scale factors 1 and 10, plus Parquet compression, row-group, partitioning, and small-file experiments | At SF10 (86.6M rows), DuckDB ran all 22 queries in 19.4 s at 1.11 GiB peak memory, 1.26× faster than Polars and 11.4× faster than Spark `local[8]`, and 250K-row Parquet row groups gave 4.4× faster selective scans than 1M-row groups. |
 
 ---
 
