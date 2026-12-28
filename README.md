@@ -13,6 +13,11 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 ![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-DC244C)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Serving-009688?logo=fastapi&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Agents-1C3C3C)
+![Qwen2.5](https://img.shields.io/badge/Qwen2.5-7B%20Instruct-615CED)
+![Llama](https://img.shields.io/badge/Llama%203.1-8B-0467DF?logo=meta&logoColor=white)
+![nomic-embed-text](https://img.shields.io/badge/nomic--embed--text-Embeddings-5C5C5C)
+![Pydantic](https://img.shields.io/badge/Pydantic-Schemas-E92063?logo=pydantic&logoColor=white)
+![asyncio](https://img.shields.io/badge/asyncio-Load%20Testing-3776AB)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 > 100% local, open-source models, no paid APIs, real CPU numbers (8-core Xeon, 15 GB RAM, no GPU).
