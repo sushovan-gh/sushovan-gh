@@ -159,4 +159,3 @@ Zero-dependency Python 3.13 libraries built like production code: strict `mypy`,
 
 | Repository | Description |
 | --- | --- |
-| [**aurora-stay-qna**](https://github.com/sushovan-gh/aurora-stay-qna) | RAG-based Q&A assistant for hotel staff answering guest policy questions with source citations (Docling, FAISS, Flask, Streamlit, Docker). |
