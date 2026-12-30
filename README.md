@@ -23,6 +23,8 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-Constrained%20Decoding-000000)
 ![RDFlib](https://img.shields.io/badge/RDFlib-SPARQL%20Knowledge%20Graph-4B8BBE)
 ![GraphRAG](https://img.shields.io/badge/GraphRAG-Ontology--Grounded-5E35B1)
+![Agent Eval Harness](https://img.shields.io/badge/Agent%20Eval%20Harness-YAML%20Tasks%20and%20Tools-00796B)
+![Record-Replay](https://img.shields.io/badge/Record--Replay-Offline%20CI-455A64)
 
 > 100% local, open-source models, no paid APIs, real CPU numbers (8-core Xeon, 15 GB RAM, no GPU).
 
@@ -34,6 +36,7 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | [**local-llm-redteam**](https://github.com/sushovan-gh/local-llm-redteam) | Prompt-injection and jailbreak benchmark: 48 canary attacks in 6 categories against no defense, a hardened prompt, and a layered guard (heuristic scanner, LLM classifier, output filter) | With no defense, attacks succeeded 72.9% (Qwen2.5 7B) and 56.2% (Llama 3.1 8B) of the time; a layered guard cut both to 0%, but Llama then wrongly blocked 18.8% of benign prompts while Qwen stayed at 0%. |
 | [**structured-output-bench**](https://github.com/sushovan-gh/structured-output-bench) | JSON extraction and tool-calling reliability across prompt-only, retry, JSON mode, JSON-schema constrained decoding, and native tool calling on 50 cases. | Schema-constrained decoding gave schema-valid output on every first reply for both models and lifted Qwen2.5 7B tool-call exact match from 50% (prompt-only) to 100%, while JSON mode alone reached only 77.8%. |
 | [**ontology-graph-rag**](https://github.com/sushovan-gh/ontology-graph-rag) | Vector RAG vs. ontology-grounded graph RAG vs. hybrid retrieval over a synthetic multi-hop corpus, using local Ollama models and RDFlib | On CPU, fixing reversed-relation validation and switching to sentence-level BM25 and dense retrieval, along with other prompt and graph changes, raised accuracy across three pipelines from 33.3–45.8% to 83.3–95.8% on 24 synthetic questions and reached 91.7% for every pipeline on 12 held-out questions over the same corpus, with graph RAG recording 0% hallucinations. |
+| [**local-agent-harness**](https://github.com/sushovan-gh/local-agent-harness) | Reusable YAML-based evaluation harness for local Ollama agents, with sandboxed tools, deterministic scoring, reliability repeats, and offline record-and-replay CI | On 16 CPU tasks, tools lifted success from 37.5% single-call to 81.2% for both models, but the best style differed: Qwen with native tools, Llama with prompted ReAct; temperature 0 gave 100% output agreement across repeats; all 42 failures were model mistakes. |
 
 ---
 
