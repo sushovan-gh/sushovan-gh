@@ -1,6 +1,16 @@
 # Sushovan Mandal
 
-Software & AI engineer and independent researcher working on local LLM systems, agent security and verification, production-grade Python libraries, and data-intensive infrastructure.
+**Senior Technical Architect · GenAI, Data & Cloud · Independent Researcher**
+
+Senior technical architect with 15+ years of experience designing enterprise data, cloud, and generative AI systems on AWS and Databricks, and an independent researcher working on local LLM systems, agent security and verification, production-grade Python libraries, and data-intensive infrastructure.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mandalsushovan-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mandalsushovan)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--6603--7833-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-6603-7833)
+
+- **Now:** Sr. Data Architect building LLM, RAG, and agentic workflows, MCP tooling, and Databricks lakehouse pipelines for US sports and media data.
+- **Before:** 10 years as a Sr. Solution Architect leading serverless cloud, middleware, and e-commerce programs for global hospitality clients.
+- **Education:** Post Graduate Program in AI & Machine Learning, The University of Texas at Austin (2026); B.Tech in Information Technology.
+- **Certifications:** Databricks Certified Data Engineer Associate · AWS Certified Solutions Architect – Associate.
 
 ---
 
