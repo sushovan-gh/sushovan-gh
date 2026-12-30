@@ -21,6 +21,8 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Guardrails](https://img.shields.io/badge/Guardrails-Red%20Teaming-B71C1C)
 ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-Constrained%20Decoding-000000)
+![RDFlib](https://img.shields.io/badge/RDFlib-SPARQL%20Knowledge%20Graph-4B8BBE)
+![GraphRAG](https://img.shields.io/badge/GraphRAG-Ontology--Grounded-5E35B1)
 
 > 100% local, open-source models, no paid APIs, real CPU numbers (8-core Xeon, 15 GB RAM, no GPU).
 
@@ -31,6 +33,7 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | [**llm-serving-benchmark**](https://github.com/sushovan-gh/llm-serving-benchmark) | OpenAI-compatible FastAPI streaming wrapper over Ollama, load-tested for 1–50 concurrent users with Q4 vs. Q8 and cost modeling | One CPU runner saturated at 1 user (20%–92% errors at 5–50 users for Q4), and `q8_0` decoded faster than `q4_K_M` on this Xeon (1.62 vs. 0.98 tok/s) with higher judge score (8.9 vs. 8.3). |
 | [**local-llm-redteam**](https://github.com/sushovan-gh/local-llm-redteam) | Prompt-injection and jailbreak benchmark: 48 canary attacks in 6 categories against no defense, a hardened prompt, and a layered guard (heuristic scanner, LLM classifier, output filter) | With no defense, attacks succeeded 72.9% (Qwen2.5 7B) and 56.2% (Llama 3.1 8B) of the time; a layered guard cut both to 0%, but Llama then wrongly blocked 18.8% of benign prompts while Qwen stayed at 0%. |
 | [**structured-output-bench**](https://github.com/sushovan-gh/structured-output-bench) | JSON extraction and tool-calling reliability across prompt-only, retry, JSON mode, JSON-schema constrained decoding, and native tool calling on 50 cases. | Schema-constrained decoding gave schema-valid output on every first reply for both models and lifted Qwen2.5 7B tool-call exact match from 50% (prompt-only) to 100%, while JSON mode alone reached only 77.8%. |
+| [**ontology-graph-rag**](https://github.com/sushovan-gh/ontology-graph-rag) | Vector RAG vs. ontology-grounded graph RAG vs. hybrid retrieval over a synthetic multi-hop corpus, using local Ollama models and RDFlib | On CPU, fixing reversed-relation validation and switching to sentence-level BM25 and dense retrieval, along with other prompt and graph changes, raised accuracy across three pipelines from 33.3–45.8% to 83.3–95.8% on 24 synthetic questions and reached 91.7% for every pipeline on 12 held-out questions over the same corpus, with graph RAG recording 0% hallucinations. |
 
 ---
 
