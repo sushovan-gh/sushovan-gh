@@ -56,6 +56,11 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | [**claim-proof**](https://github.com/sushovan-gh/claim-proof) | Execution-time provenance, silent-assumption auditing, and deterministic invariant verification proxy/MCP server (DuckDB/PostgreSQL + `sqlglot`) for autonomous analytics agents. |
 | [**dataflow-guard**](https://github.com/sushovan-gh/dataflow-guard) | Lakehouse/SQL-to-MCP runtime information-flow control and quantitative declassification firewall. |
 | [**merkletape**](https://github.com/sushovan-gh/merkletape) | Tamper-evident Merkle-chained deterministic replay, side-effect-safe time-travel forking, and controlled fault injection for tool-using AI agents. |
+| [**agent-mvcc**](https://github.com/sushovan-gh/agent-mvcc) | Serializable Multi-Agent Concurrency Control & Cost-Aware Semantic Conflict Resolution Runtime across SQL, Git/FS, and REST/MCP state. |
+| [**spec-tx**](https://github.com/sushovan-gh/spec-tx) | Speculative Transaction Engine with copy-on-write shadow dry-runs, typed reversibility contracts, and crash-safe sagas for side-effecting AI agents. |
+| [**policyloop**](https://github.com/sushovan-gh/policyloop) | Closed-loop off-policy evaluation (OPE) and failure-mined release gating framework for RAG and agentic AI systems. |
+| [**rewardalgebra**](https://github.com/sushovan-gh/rewardalgebra) | Composable deterministic verifiable rewards, exploit-survival probes, and RLVR calibration harness for tool-using agents. |
+| [**evalgate-rag**](https://github.com/sushovan-gh/evalgate-rag) | Eval-gated serverless RAG on AWS: modular Terraform + GitHub Actions that block deploys when retrieval quality or cost per query regresses. |
 
 ---
 
