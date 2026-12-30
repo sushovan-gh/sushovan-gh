@@ -145,17 +145,3 @@ Zero-dependency Python 3.13 libraries built like production code: strict `mypy`,
 | [**asyncguard**](https://github.com/sushovan-gh/asyncguard) | Rate limiters (token bucket, sliding window), retry with jittered backoff, and circuit breakers for async and sync code, with an injectable clock and cancellation-safe permits | The injectable fake clock makes all 30 tests, including concurrency and property tests, run deterministically with zero real sleeps, and an uncontended token-bucket acquire costs about 0.87 µs (1.15M ops/s). |
 | [**kvlite**](https://github.com/sushovan-gh/kvlite) | Bitcask-style storage engine: append-only log, CRC-checked records, torn-write crash recovery, crash-safe compaction, and hint files | `fsync` policy dominates write speed (10.1k puts/s with fsync on every write vs. 257k/s with none), and compaction reclaimed 46.8 MB of 150.5 MB under 50% overwrite churn. |
 | [**sqlq**](https://github.com/sushovan-gh/sqlq) | Durable SQLite job queue with atomic claims, leases, retries, a dead-letter queue, and thread, process, and asyncio workers that survive SIGKILL | WAL mode made enqueue about 7× faster than the default journal (18.5k vs. 2.5k jobs/s), while end-to-end throughput stays flat at 1.5k–1.9k jobs/s from 1 to 8 workers because SQLite allows one writer at a time. |
-
----
-
-## Other Projects
-
-![Python](https://img.shields.io/badge/Python-RAG%20App-3776AB?logo=python&logoColor=white)
-![Docling](https://img.shields.io/badge/Docling-PDF%20Parsing-0F62FE)
-![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-0467DF?logo=meta&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white)
-
-| Repository | Description |
-| --- | --- |
