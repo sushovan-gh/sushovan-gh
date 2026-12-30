@@ -27,12 +27,10 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | Project | What it shows | Key finding |
 | --- | --- | --- |
 | [**rag-at-scale**](https://github.com/sushovan-gh/rag-at-scale) | Local RAG with Qdrant pre-filtered document-level ACLs, fixed vs. semantic chunking, and refusal eval at 100 / 1k / 5k docs | Dense Recall@5 dropped from 100% to 90.0% at 5k docs before hybrid reranking restored 100%, with 0% hallucination on 10 unanswerable questions and verified ACL isolation. |
-| [**single-vs-multi-agent**](https://github.com/sushovan-gh/single-vs-multi-agent) | Single ReAct agent vs. 4-role LangGraph pipeline (Planner, Researcher, Writer, Critic) on 15 local synthesis topics | On CPU, multi-agent was 40.4% slower with 56.2% lower quality (3.07 vs. 7.00; 13.3% vs. 66.7% success) as sequential multi-file calls timed out. |
+| [**single-vs-multi-agent**](https://github.com/sushovan-gh/single-vs-multi-agent) | Single ReAct agent vs. 4-role LangGraph pipeline (Planner, Researcher, Writer, Critic) on 15 local synthesis topics | On CPU, v1 multi-agent was 40.4% slower with 56.2% lower quality than the single agent across 15 topics, while the v2 per-file Researcher fix scored 10.0/10 versus 9.67/10 for the single agent on 6 topics (both 100% success) but took ~2.1x as long. |
 | [**llm-serving-benchmark**](https://github.com/sushovan-gh/llm-serving-benchmark) | OpenAI-compatible FastAPI streaming wrapper over Ollama, load-tested for 1–50 concurrent users with Q4 vs. Q8 and cost modeling | One CPU runner saturated at 1 user (20%–92% errors at 5–50 users for Q4), and `q8_0` decoded faster than `q4_K_M` on this Xeon (1.62 vs. 0.98 tok/s) with higher judge score (8.9 vs. 8.3). |
 | [**local-llm-redteam**](https://github.com/sushovan-gh/local-llm-redteam) | Prompt-injection and jailbreak benchmark: 48 canary attacks in 6 categories against no defense, a hardened prompt, and a layered guard (heuristic scanner, LLM classifier, output filter) | With no defense, attacks succeeded 72.9% (Qwen2.5 7B) and 56.2% (Llama 3.1 8B) of the time; a layered guard cut both to 0%, but Llama then wrongly blocked 18.8% of benign prompts while Qwen stayed at 0%. |
 | [**structured-output-bench**](https://github.com/sushovan-gh/structured-output-bench) | JSON extraction and tool-calling reliability across prompt-only, retry, JSON mode, JSON-schema constrained decoding, and native tool calling on 50 cases. | Schema-constrained decoding gave schema-valid output on every first reply for both models and lifted Qwen2.5 7B tool-call exact match from 50% (prompt-only) to 100%, while JSON mode alone reached only 77.8%. |
-
-**Coming next:** a per-file Researcher fix for `single-vs-multi-agent`.
 
 ---
 
