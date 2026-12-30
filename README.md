@@ -6,8 +6,6 @@ Software & AI engineer and independent researcher working on local LLM systems, 
 
 ## AI Engineering
 
-Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://github.com/sushovan-gh/ai-engineering-portfolio)
-
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLMs-000000?logo=ollama&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-DC244C)
@@ -37,6 +35,48 @@ Full index, setup guide, and roadmap: [**ai-engineering-portfolio**](https://git
 | [**structured-output-bench**](https://github.com/sushovan-gh/structured-output-bench) | JSON extraction and tool-calling reliability across prompt-only, retry, JSON mode, JSON-schema constrained decoding, and native tool calling on 50 cases. | Schema-constrained decoding gave schema-valid output on every first reply for both models and lifted Qwen2.5 7B tool-call exact match from 50% (prompt-only) to 100%, while JSON mode alone reached only 77.8%. |
 | [**ontology-graph-rag**](https://github.com/sushovan-gh/ontology-graph-rag) | Vector RAG vs. ontology-grounded graph RAG vs. hybrid retrieval over a synthetic multi-hop corpus, using local Ollama models and RDFlib | On CPU, fixing reversed-relation validation and switching to sentence-level BM25 and dense retrieval, along with other prompt and graph changes, raised accuracy across three pipelines from 33.3–45.8% to 83.3–95.8% on 24 synthetic questions and reached 91.7% for every pipeline on 12 held-out questions over the same corpus, with graph RAG recording 0% hallucinations. |
 | [**local-agent-harness**](https://github.com/sushovan-gh/local-agent-harness) | Reusable YAML-based evaluation harness for local Ollama agents, with sandboxed tools, deterministic scoring, reliability repeats, and offline record-and-replay CI | On 16 CPU tasks, tools lifted success from 37.5% single-call to 81.2% for both models, but the best style differed: Qwen with native tools, Llama with prompted ReAct; temperature 0 gave 100% output agreement across repeats; all 42 failures were model mistakes. |
+
+<details>
+<summary><b>Cross-project findings and how to run these projects locally</b></summary>
+
+Every project is MIT-licensed, runs via `ollama pull` and/or `docker compose up` without API keys, and saves script-generated tables and PNG charts in its `results/` directory.
+
+**Lessons across projects (CPU)**
+
+- **More agents did not automatically help.** In `single-vs-multi-agent`, passing all five sources into one Researcher call caused 11 of 15 multi-agent runs to time out; in `local-agent-harness`, giving a model tools lifted success from 37.5% to 81.2% for both Qwen and Llama.
+- **Simple retrieval changes went further than more complex pipelines.** Hybrid lexical and dense reranking restored 100% Recall@5 in `rag-at-scale` without the 4.6x ingest cost and 9.0x vector growth of semantic chunking, and the improved text retrieval in `ontology-graph-rag` had the highest accuracy on its main questions (95.8%).
+- **Tool-use behavior depends on the model.** In both `structured-output-bench` and `local-agent-harness`, Qwen scored highest or tied for highest with native tools, whereas Llama scored higher with prompt-based approaches.
+- **Guardrails trade security against usability.** One prompt change reduced prompt-injection success substantially, but only the three-layer guard eliminated it on both models in `local-llm-redteam`, with added latency and some false refusals on Llama.
+
+**Models**
+
+| Model | Approximate size | Used in |
+| --- | ---: | --- |
+| `qwen2.5:7b-instruct` | ~4.7 GB | All seven projects |
+| `qwen2.5:7b-instruct-q8_0` | ~8.1 GB | `llm-serving-benchmark` |
+| `llama3.1:8b-instruct-q4_K_M` | ~4.9 GB | `llm-serving-benchmark`, `local-llm-redteam`, `structured-output-bench`, `ontology-graph-rag`, `local-agent-harness` |
+| `nomic-embed-text` | ~274 MB | `rag-at-scale`, `ontology-graph-rag` |
+
+**How to run locally**
+
+Requires Python 3.13, [`uv`](https://docs.astral.sh/uv/), and Ollama. Docker Compose is required for Qdrant in `rag-at-scale` and is optional elsewhere.
+
+```bash
+ollama pull qwen2.5:7b-instruct
+ollama pull qwen2.5:7b-instruct-q8_0
+ollama pull llama3.1:8b-instruct-q4_K_M
+ollama pull nomic-embed-text
+
+git clone https://github.com/sushovan-gh/local-agent-harness.git
+cd local-agent-harness
+uv venv --python 3.13
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/pytest -v
+```
+
+Follow each project's README for its benchmark commands.
+
+</details>
 
 ---
 
