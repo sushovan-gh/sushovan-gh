@@ -37,6 +37,9 @@ Senior technical architect with 15+ years of experience designing enterprise dat
 ![Hugging Face Transformers](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?logo=huggingface&logoColor=black)
 ![LLM Routing](https://img.shields.io/badge/LLM%20Routing-Small%20and%20Large%20Models-3949AB)
 ![Semantic Cache](https://img.shields.io/badge/Semantic%20Cache-Exact%20vs%20Similarity-00838F)
+![LangChain](https://img.shields.io/badge/LangChain-LCEL-1C3C3C)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20DB-FF6446)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
 
 > 100% local, open-source models, no paid APIs, real CPU numbers (8-core Xeon, 15 GB RAM, no GPU).
 
@@ -51,6 +54,7 @@ Senior technical architect with 15+ years of experience designing enterprise dat
 | [**local-agent-harness**](https://github.com/sushovan-gh/local-agent-harness) | Reusable YAML-based evaluation harness for local Ollama agents, with sandboxed tools, deterministic scoring, reliability repeats, and offline record-and-replay CI | On 16 CPU tasks, tools lifted success from 37.5% single-call to 81.2% for both models, but the best style differed: Qwen with native tools, Llama with prompted ReAct; temperature 0 gave 100% output agreement across repeats; all 42 failures were model mistakes. |
 | [**small-model-finetune**](https://github.com/sushovan-gh/small-model-finetune) | CPU LoRA fine-tuning of Qwen2.5 0.5B with Hugging Face Transformers and PEFT for JSON extraction, compared with prompted Qwen2.5 7B on familiar and unseen wording | LoRA reached 87.5% exact match versus 79.2% for few-shot 7B on the regular test set, but dropped to 8.3% on shifted wording. |
 | [**llm-router-cache**](https://github.com/sushovan-gh/llm-router-cache) | Seven local routing policies between Qwen2.5 1.5B and 7B, compared with exact, semantic, and number-guarded semantic caches | On CPU, confidence routing cut mean latency by 49.5% versus always using 7B while accuracy fell from 77.5% to 67.5% on 40 held-out questions, and a semantic cache at 0.80 returned 23 false hits out of 41 on a deliberately adversarial stream. |
+| [**langgraph-vs-langchain-production-chatbot**](https://github.com/sushovan-gh/langgraph-vs-langchain-production-chatbot) | Support-ticket assistant built twice: a linear LangChain (LCEL) chain vs. a LangGraph state machine with a retry loop, SQLite checkpoints, and a human approval gate before database writes | On 14 CPU questions with Llama 3.1 8B, both versions tied at 85.7% correct while LangGraph was 35% slower (3.1 vs. 1.0 LLM calls), so its value here was crash recovery and the approval gate rather than accuracy. |
 
 <details>
 <summary><b>Cross-project findings and how to run these projects locally</b></summary>
@@ -70,7 +74,7 @@ Every project is MIT-licensed, runs via `ollama pull` and/or `docker compose up`
 | --- | ---: | --- |
 | `qwen2.5:7b-instruct` | ~4.7 GB | All seven projects |
 | `qwen2.5:7b-instruct-q8_0` | ~8.1 GB | `llm-serving-benchmark` |
-| `llama3.1:8b-instruct-q4_K_M` | ~4.9 GB | `llm-serving-benchmark`, `local-llm-redteam`, `structured-output-bench`, `ontology-graph-rag`, `local-agent-harness` |
+| `llama3.1:8b-instruct-q4_K_M` | ~4.9 GB | `llm-serving-benchmark`, `local-llm-redteam`, `structured-output-bench`, `ontology-graph-rag`, `local-agent-harness`, `langgraph-vs-langchain-production-chatbot` (as `llama3.1:8b`, the same weights) |
 | `nomic-embed-text` | ~274 MB | `rag-at-scale`, `ontology-graph-rag` |
 
 **How to run locally**
