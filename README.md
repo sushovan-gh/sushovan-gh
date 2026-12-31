@@ -33,6 +33,8 @@ Senior technical architect with 15+ years of experience designing enterprise dat
 ![GraphRAG](https://img.shields.io/badge/GraphRAG-Ontology--Grounded-5E35B1)
 ![Agent Eval Harness](https://img.shields.io/badge/Agent%20Eval%20Harness-YAML%20Tasks%20and%20Tools-00796B)
 ![Record-Replay](https://img.shields.io/badge/Record--Replay-Offline%20CI-455A64)
+![LoRA/PEFT](https://img.shields.io/badge/LoRA%2FPEFT-CPU%20Fine--Tuning-EE4C2C)
+![Hugging Face Transformers](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?logo=huggingface&logoColor=black)
 
 > 100% local, open-source models, no paid APIs, real CPU numbers (8-core Xeon, 15 GB RAM, no GPU).
 
@@ -45,6 +47,7 @@ Senior technical architect with 15+ years of experience designing enterprise dat
 | [**structured-output-bench**](https://github.com/sushovan-gh/structured-output-bench) | JSON extraction and tool-calling reliability across prompt-only, retry, JSON mode, JSON-schema constrained decoding, and native tool calling on 50 cases. | Schema-constrained decoding gave schema-valid output on every first reply for both models and lifted Qwen2.5 7B tool-call exact match from 50% (prompt-only) to 100%, while JSON mode alone reached only 77.8%. |
 | [**ontology-graph-rag**](https://github.com/sushovan-gh/ontology-graph-rag) | Vector RAG vs. ontology-grounded graph RAG vs. hybrid retrieval over a synthetic multi-hop corpus, using local Ollama models and RDFlib | On CPU, fixing reversed-relation validation and switching to sentence-level BM25 and dense retrieval, along with other prompt and graph changes, raised accuracy across three pipelines from 33.3–45.8% to 83.3–95.8% on 24 synthetic questions and reached 91.7% for every pipeline on 12 held-out questions over the same corpus, with graph RAG recording 0% hallucinations. |
 | [**local-agent-harness**](https://github.com/sushovan-gh/local-agent-harness) | Reusable YAML-based evaluation harness for local Ollama agents, with sandboxed tools, deterministic scoring, reliability repeats, and offline record-and-replay CI | On 16 CPU tasks, tools lifted success from 37.5% single-call to 81.2% for both models, but the best style differed: Qwen with native tools, Llama with prompted ReAct; temperature 0 gave 100% output agreement across repeats; all 42 failures were model mistakes. |
+| [**small-model-finetune**](https://github.com/sushovan-gh/small-model-finetune) | CPU LoRA fine-tuning of Qwen2.5 0.5B with Hugging Face Transformers and PEFT for JSON extraction, compared with prompted Qwen2.5 7B on familiar and unseen wording | LoRA reached 87.5% exact match versus 79.2% for few-shot 7B on the regular test set, but dropped to 8.3% on shifted wording. |
 
 <details>
 <summary><b>Cross-project findings and how to run these projects locally</b></summary>
